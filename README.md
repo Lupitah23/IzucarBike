@@ -25,6 +25,12 @@ npm run dev
 
 Vite muestra la dirección local (normalmente `http://localhost:5173`). La API escucha en el puerto 3001. Los registros se guardan en `server/data.json` y se crean automáticamente al iniciar.
 
+## Despliegue web y API
+
+Netlify publica la interfaz React; no inicia por sí solo el servidor Node.js ni conecta MySQL. Publica el backend en un servicio Node.js y configura en Netlify la variable de entorno `VITE_API_URL` con la URL base pública del backend, por ejemplo `https://mi-api.example.com` (sin `/api` al final). Luego vuelve a publicar el sitio para que Vite incorpore esa dirección.
+
+En el servicio del backend usa Node.js 20 o superior y el comando `npm run server` para MySQL. Configura `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` y un `SESSION_SECRET` propio. El servidor escucha en el puerto indicado por el proveedor mediante `PORT`. La base de datos debe permitir conexiones desde ese proveedor. `npm run server:json` es solo para demostración local; sus datos viven en el disco del servidor.
+
 ## Acceso de demostración
 
 - Correo: `admin@cicloregistro.local`

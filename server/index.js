@@ -43,4 +43,4 @@ const server=http.createServer(async(req,res)=>{if(req.method==='OPTIONS')return
  if(path==='/api/config/demo-password'&&req.method==='POST'){if(u.role!=='admin')return send(res,403,{error:'Sin permiso'});const x=await body(req);if(!x.password||x.password.length<8)return send(res,400,{error:'Usa al menos 8 caracteres'});const user=data.users.find(v=>v.id==='admin');user.salt=randomBytes(16).toString('hex');user.hash=scryptSync(x.password,user.salt,64).toString('hex');audit(u.email,'Cambio de contraseña demo','admin',null,{changed:true});persist();return send(res,200,{ok:true});}
  return send(res,404,{error:'Ruta no encontrada'});
  }catch(e){console.error(e);return send(res,500,{error:'Error interno del servidor'});}});
-persist();server.listen(3001,()=>console.log('CICLOREGISTRO API lista en http://localhost:3001'));
+persist();const port=Number(process.env.PORT)||3001;server.listen(port,()=>console.log(`CICLOREGISTRO API lista en puerto ${port}`));

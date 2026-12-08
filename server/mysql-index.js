@@ -45,4 +45,4 @@ const server=http.createServer(async(req,res)=>{if(req.method==='OPTIONS')return
  return send(res,404,{error:'Ruta no encontrada'});
 }catch(e){console.error(e);return send(res,500,{error:e.sqlMessage||e.message||'Error interno del servidor'});}});
 
-checkDatabase().then(async db=>{await ensureEventImageTable();await ensureActiveBibConstraint();server.listen(3001,()=>console.log(`CICLOREGISTRO API + MySQL lista en http://localhost:3001 (${db.database_name})`));}).catch(e=>{console.error('No se pudo conectar a MySQL:',e.message);process.exit(1);});
+checkDatabase().then(async db=>{await ensureEventImageTable();await ensureActiveBibConstraint();const port=Number(process.env.PORT)||3001;server.listen(port,()=>console.log(`CICLOREGISTRO API + MySQL lista en puerto ${port} (${db.database_name})`));}).catch(e=>{console.error('No se pudo conectar a MySQL:',e.message);process.exit(1);});
