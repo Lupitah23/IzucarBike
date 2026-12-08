@@ -29,7 +29,7 @@ Vite muestra la dirección local (normalmente `http://localhost:5173`). La API e
 
 Netlify publica la interfaz React; no inicia por sí solo el servidor Node.js ni conecta MySQL. Publica el backend en un servicio Node.js y configura en Netlify la variable de entorno `VITE_API_URL` con la URL base pública del backend, por ejemplo `https://mi-api.example.com` (sin `/api` al final). Luego vuelve a publicar el sitio para que Vite incorpore esa dirección.
 
-En el servicio del backend usa Node.js 20 o superior y el comando `npm run server` para MySQL. Configura `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` y un `SESSION_SECRET` propio. El servidor escucha en el puerto indicado por el proveedor mediante `PORT`. La base de datos debe permitir conexiones desde ese proveedor. `npm run server:json` es solo para demostración local; sus datos viven en el disco del servidor.
+En el servicio del backend usa Node.js 20 o superior y el comando `npm run server` para MySQL/TiDB. Configura `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL=true` y un `SESSION_SECRET` propio. Para TiDB Cloud usa TLS; `DB_CA_PATH` o `DB_CA_CERT` son opcionales si la instancia requiere un certificado CA específico. Importa `database/schema_mysql.sql` en la instancia alojada para crear la base y sus tablas. Nunca guardes contraseñas reales en el repositorio. El servidor escucha en el puerto indicado por el proveedor mediante `PORT`. `npm run server:json` es solo para demostración local; sus datos viven en el disco del servidor.
 
 ## Acceso de demostración
 
