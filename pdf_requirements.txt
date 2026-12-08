@@ -1,0 +1,1191 @@
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 1
+ CASO DE ESTUDIO UNIVERSITARIO
+ CICLOREGISTRO PWA
+ Sistema progresivo para la gestión de inscripciones, categorías, dorsales y
+ operación de un evento ciclista
+ Plantilla promocional demostrativa con participante y dorsal ficticios.
+ Evento de referencia: 2.º Reto Bike Izúcar 2026 · 29 de noviembre de 2026 ·
+ recorrido anunciado de 40 km
+ Nivel: Avanzado | Producto esperado: prototipo funcional de una PWA | Área: Ingeniería en Desarrollo y Gestión de Software
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 2
+Ficha de identificación y alcance documental
+ Elemento
+Descripción
+Nombre del proyecto
+CICLOREGISTRO PWA
+Caso de referencia
+2.º Reto Bike Izúcar 2026
+Fecha anunciada
+29 de noviembre de 2026
+Distancia anunciada
+40 km
+Punto de reunión
+Zócalo de Izúcar
+Entrega de kits
+7:00 a. m. del día del evento
+Banderazo de salida
+8:00 a. m.
+Cuota de recuperación
+anunciada
+$100 MXN
+Bolsa anunciada
+$50,000 MXN a repartir
+Nivel de complejidad
+Avanzado
+Alcance académico
+Prototipo funcional, no necesariamente sistema productivo desplegado
+Base de información y tratamiento de datos
+Este caso se elaboró a partir de los tres materiales gráficos proporcionados en la conversación y de las decisiones
+de alcance acordadas. La primera imagen comunica los datos generales del evento; la segunda presenta premios,
+categorías y reconocimientos; la tercera sirve como referencia visual de una bienvenida personalizada. La cuarta
+imagen es una plantilla demostrativa generada para ilustrar el resultado promocional esperado.
+Importante: los carteles no especifican todos los rangos de edad, reglas de elegibilidad, cupos,
+criterios de pago, política de cancelación ni rangos oficiales de dorsales. El sistema deberá permitir
+que el administrador configure esos parámetros. No deben inventarse como si fueran reglas oficiales.
+La información de contacto y cuenta bancaria visible en los carteles se omite deliberadamente de este documento académico. En un
+sistema real, los datos de pago y contacto deberán administrarse bajo controles adecuados y con autorización del organizador.
+1. Contexto del evento
+El 2.º Reto Bike Izúcar se presenta como una competencia ciclista regional con recorrido anunciado de 40
+kilómetros, punto de reunión en el Zócalo de Izúcar y actividades de entrega de kits y salida programadas para la
+mañana del 29 de noviembre de 2026. El material promocional anuncia una cuota de recuperación de $100 MXN
+y una bolsa de $50,000 MXN a repartir, además de medalla conmemorativa, pista marcada, hidratación, servicio
+médico en pista, comida al llegar a la meta y rifa de una bicicleta.
+La convocatoria gráfica también presenta categorías competitivas varoniles y femeniles, así como
+reconocimientos especiales. La organización necesita administrar los datos de inscripción, verificar la categoría,
+controlar los cupos, asignar una identificación (letra y número), preparar listas para la operación y generar
+material de comunicación personalizado.
+CICLOREGISTRO PWA será el prototipo de una plataforma centralizada para apoyar esas actividades desde
+dispositivos móviles y computadoras.
+2. Planteamiento del problema
+Cuando las inscripciones se reciben por medios dispersos —formularios, mensajes, hojas de cálculo o
+documentos— el comité debe consolidar manualmente la información. Esto puede provocar registros duplicados,
+datos incompletos, categorías incorrectas, cupos excedidos, dorsales repetidos, comprobantes inconsistentes y
+listas desactualizadas. La situación se vuelve más compleja cuando varias personas del comité realizan tareas al
+mismo tiempo o cuando la conectividad es limitada en el lugar del evento.
+La organización requiere una solución que centralice el registro y el control administrativo, permita configurar las
+reglas particulares de la convocatoria, mantenga la integridad de los datos y facilite la consulta de información
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 3
+previamente sincronizada cuando no haya conexión.
+Problema central: ausencia de un sistema integrado que permita administrar de manera consistente
+las inscripciones, categorías, cupos, pagos, dorsales, comprobantes, entrega de kits y reportes de un
+evento ciclista.
+3. Objetivos
+3.1 Objetivo general
+Desarrollar un prototipo funcional de una Aplicación Web Progresiva que centralice la gestión de participantes del
+2.º Reto Bike Izúcar 2026, permitiendo registrar solicitudes, validar información, administrar categorías y cupos,
+configurar y asignar dorsales, controlar estados de inscripción y pago, generar comprobantes, listas y reportes, y
+consultar información autorizada previamente sincronizada sin conexión.
+3.2 Objetivos específicos
+●
+ Diseñar un formulario de inscripción adaptable a teléfonos, tabletas y computadoras.
+●
+ Implementar validaciones de integridad y mecanismos para detectar posibles inscripciones duplicadas.
+●
+ Permitir que el administrador configure categorías, reglas de edad, cupos, letras y rangos numéricos.
+●
+ Asignar dorsales disponibles de manera controlada, evitando colisiones incluso ante solicitudes simultáneas.
+●
+ Administrar los estados de inscripción, pago, confirmación y entrega de kit/dorsal.
+●
+ Generar comprobantes digitales, listas de salida y reportes exportables.
+●
+ Incorporar instalación PWA, caché de recursos y consulta offline de datos autorizados.
+●
+ Generar una plantilla gráfica personalizada con nombre, fotografía, categoría y dorsal del ciclista.
+●
+ Documentar, probar y demostrar el funcionamiento del prototipo mediante escenarios realistas.
+4. Alcance del proyecto
+4.1 Incluye
+●
+ Portal público de información e inscripción.
+●
+ Panel administrativo con autenticación y roles.
+●
+ Catálogo configurable de categorías y modalidades.
+●
+ Configuración de cupos y rangos de dorsales por categoría.
+●
+ Registro y consulta de participantes.
+●
+ Control de duplicidad, validación de edad y estado de inscripción.
+●
+ Registro administrativo del estado de pago, sin integración obligatoria con una pasarela bancaria.
+●
+ Generación de comprobantes, listas, reportes y exportaciones.
+●
+ Control de entrega de kit y dorsal.
+●
+ PWA instalable y consulta offline de información previamente sincronizada.
+●
+ Generación de imagen promocional personalizada como prototipo o flujo simulado.
+4.2 No incluye en esta versión
+●
+ Cronometraje electrónico, chip RFID o medición oficial de tiempos.
+●
+ Seguimiento GPS en tiempo real de ciclistas.
+●
+ Gestión de resultados deportivos oficiales o jueces de carrera.
+●
+ Pasarela de pago real o conciliación bancaria automática.
+●
+ Aplicación nativa independiente para Android o iOS.
+●
+ Publicación automática en redes sociales.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 4
+●
+ Operación multi-evento avanzada, salvo que el equipo la implemente como extensión.
+4.3 Supuestos y decisiones pendientes
+La organización deberá confirmar los rangos de edad de cada categoría, reglas de elegibilidad, cupos, política de
+cancelaciones, requisitos de consentimiento para menores, documentación requerida, criterios para validar pagos
+y reglas exactas de asignación de dorsales. El prototipo deberá permitir parametrizar estas decisiones sin
+modificar el código fuente.
+5. Categorías y reconocimientos publicados
+El cartel de premiación muestra las siguientes categorías. Los nombres se conservarán como aparecen en el
+material de referencia; las edades y demás criterios de clasificación deberán ser definidos por el comité.
+Modalidad
+Categoría
+Premios publicados (1.º a 5.º)
+Varonil
+Élite varonil
+$5,000 · $3,500 · $3,000 · $2,000 · $1,500
+Varonil
+Intermedio varonil
+$3,000 · $2,500 · $2,000 · $1,500 · $1,000
+Varonil
+Principiante varonil
+$1,800 · $1,300 · $900 · $700 · $500
+Varonil
+Veteranos varonil 60+
+$1,000 · $700 · $500 · $300 · $200
+Femenil
+Intermedio femenil
+$3,000 · $2,500 · $2,000 · $1,500 · $1,000
+Femenil
+Principiante femenil
+$1,800 · $1,300 · $900 · $700 · $500
+Reconocimientos especiales anunciados
+●
+ Ciclista más veterano.
+●
+ Ciclista más veterana.
+●
+ Ciclista más joven hombre.
+●
+ Ciclista más joven mujer.
+●
+ Equipo más numeroso.
+Los premios y reconocimientos se incluyen como información de referencia y como datos que pueden
+mostrarse en el portal. El prototipo no debe declarar ganadores ni calcular resultados oficiales si no
+cuenta con datos validados por el comité.
+6. Actores y perfiles de usuario
+ Actor
+Responsabilidades y permisos
+Participante
+Consultar convocatoria, completar inscripción, consultar folio,
+estado y dorsal, descargar comprobante y visualizar su imagen
+promocional.
+Administrador principal
+Configurar evento, categorías, reglas, cupos, rangos, usuarios y
+permisos; consultar y modificar registros; autorizar operaciones
+sensibles.
+Operador de inscripciones
+Revisar solicitudes, corregir datos con trazabilidad, actualizar
+estados y consultar participantes.
+Responsable de pagos
+Registrar o validar manualmente el estado de pago y consultar
+reportes de pagos.
+Responsable de entrega de kits
+Buscar participantes, verificar su estado y registrar la entrega de
+kit/dorsal.
+Comité organizador
+Consultar reportes y listas autorizadas; no necesariamente
+modificar datos.
+El prototipo deberá aplicar el principio de mínimo privilegio: cada usuario solo tendrá acceso a las operaciones
+necesarias para su función.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 5
+7. Procesos operativos
+7.1 Flujo de inscripción
+1
+El participante consulta la convocatoria y abre el formulario de inscripción.
+2
+Captura sus datos personales, contacto, club/equipo y categoría solicitada.
+3
+El sistema valida campos obligatorios, formatos y posibles duplicidades.
+4
+El sistema calcula la edad con base en la fecha de referencia configurada y compara la categoría solicitada con
+las reglas vigentes.
+5
+El sistema verifica cupo disponible y registra la solicitud con folio único.
+6
+El personal autorizado revisa la solicitud y, cuando corresponda, registra la validación del pago.
+7
+Al confirmarse la inscripción, el sistema asigna un dorsal disponible dentro del rango autorizado.
+8
+Se genera el comprobante con folio, estado, categoría y dorsal, si ya fue asignado.
+9
+El participante consulta su estado y descarga el comprobante.
+7.2 Flujo de configuración de categorías y dorsales
+1
+El administrador crea o habilita una categoría.
+2
+Define modalidad, reglas de edad, cupo máximo y estado de inscripción.
+3
+Asigna una letra o prefijo identificador.
+4
+Configura número inicial y final, por ejemplo B-001 a B-080.
+5
+El sistema comprueba que el rango sea válido y no se traslape con otro rango incompatible.
+6
+El administrador guarda la configuración y queda registrada en el historial.
+7
+El motor de asignación utiliza exclusivamente los rangos activos y autorizados.
+7.3 Entrega de kits y dorsales
+1
+El operador busca al participante por folio, nombre o dorsal.
+2
+El sistema muestra el estado de inscripción, pago y dorsal.
+3
+El operador verifica la identidad según el procedimiento definido por el comité.
+4
+Registra la entrega del kit y/o dorsal con fecha, hora y usuario responsable.
+5
+El sistema evita registrar dos veces la misma entrega, salvo corrección autorizada.
+7.4 Operación durante conectividad limitada
+La PWA permitirá abrir la interfaz y consultar registros previamente sincronizados y autorizados. Las
+acciones que afecten la integridad global —por ejemplo, asignar un dorsal, confirmar un pago o
+modificar cupos— deberán requerir validación del servidor. Si se captura una operación offline,
+deberá quedar como pendiente y no mostrarse como confirmada hasta que el servidor la procese.
+8. Datos requeridos en la inscripción
+ Campo
+Tipo / validación sugerida
+Observación
+Nombre completo
+Texto; obligatorio
+Normalizar espacios y conservar acentos.
+Fecha de nacimiento
+Fecha; obligatoria
+Se utiliza para calcular edad en la fecha de referencia.
+Sexo / modalidad
+Catálogo; obligatorio según reglas
+Debe corresponder a la estructura de categorías
+publicada.
+Teléfono
+Texto numérico validado
+No asumir formato internacional único.
+Correo electrónico
+Correo válido
+Puede utilizarse para notificaciones si el comité lo
+autoriza.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 6
+Campo
+Tipo / validación sugerida
+Observación
+Club o equipo
+Texto o catálogo
+Permite estadísticas de equipos.
+Categoría solicitada
+Catálogo activo
+La asignación final depende de las reglas aprobadas.
+Contacto de
+emergencia
+Nombre y teléfono
+Acceso restringido; uso operativo.
+Aceptación de aviso
+Casilla / versión del aviso
+Registrar consentimiento y fecha cuando corresponda.
+Si la organización admite menores de edad, deberá definirse el procedimiento de autorización de madre, padre o
+tutor, así como el tratamiento del contacto de emergencia. El caso no presupone que la convocatoria admita
+menores: esa decisión corresponde al organizador.
+9. Requerimientos funcionales
+ ID
+Requerimiento
+Descripción
+RF-01
+Consultar convocatoria
+Mostrar fecha, distancia, sede, horarios, cuota y beneficios anunciados.
+RF-02
+Registrar participante
+Capturar los datos definidos para la inscripción.
+RF-03
+Validar campos
+Impedir el envío si faltan datos obligatorios o hay formatos inválidos.
+RF-04
+Detectar duplicidad
+Identificar coincidencias probables por participante y evento; permitir revisión
+administrativa en casos dudosos.
+RF-05
+Calcular edad
+Calcular edad a la fecha de referencia definida por el comité.
+RF-06
+Validar categoría
+Comparar edad y modalidad con reglas configuradas; señalar inconsistencias.
+RF-07
+Administrar categorías
+Crear, editar, activar y desactivar categorías y sus reglas.
+RF-08
+Administrar cupos
+Definir cupo total y consultar ocupación por categoría.
+RF-09
+Configurar dorsales
+Definir prefijo/letra, número inicial y final por categoría.
+RF-10
+Asignar dorsal
+Asignar el siguiente dorsal disponible al registro autorizado.
+RF-11
+Evitar colisiones
+Garantizar unicidad de dorsal mediante transacción y restricción de base de datos.
+RF-12
+Administrar inscripción
+Consultar y actualizar estados con registro de auditoría.
+RF-13
+Registrar pago
+Capturar referencia y estado de pago de forma manual en esta versión.
+RF-14
+Generar comprobante
+Generar comprobante PDF o vista imprimible con folio y estado.
+RF-15
+Consultar inscripción
+Permitir consulta segura mediante folio y mecanismo de verificación.
+RF-16
+Generar listas
+Filtrar y exportar listas por categoría, estado o equipo.
+RF-17
+Generar estadísticas
+Mostrar totales por categoría, modalidad, equipo y estado.
+RF-18
+Exportar información
+Generar archivos XLSX/CSV y PDF según permisos.
+RF-19
+Controlar entrega
+Registrar entrega de kit y dorsal, con fecha y usuario.
+RF-20
+Gestionar usuarios
+Crear cuentas administrativas y asignar roles.
+RF-21
+Consultar offline
+Mostrar datos previamente sincronizados y permitidos.
+RF-22
+Sincronizar
+Enviar operaciones pendientes y actualizar datos al recuperar conexión.
+RF-23
+Generar imagen
+promocional
+Componer una plantilla con fotografía autorizada, nombre, categoría, dorsal y datos
+del evento.
+RF-24
+Auditar operaciones
+Guardar usuario, fecha, acción y cambios en operaciones sensibles.
+10. Requerimientos no funcionales
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 7
+ID
+Atributo
+Criterio esperado
+RNF-01
+Usabilidad
+Formularios claros, mensajes comprensibles y navegación consistente.
+RNF-02
+Adaptabilidad
+Diseño responsive para móviles, tabletas y escritorio.
+RNF-03
+Rendimiento
+Consultas y operaciones comunes deben responder en tiempos razonables; medir con
+pruebas.
+RNF-04
+Seguridad
+HTTPS, contraseñas con hash seguro, control de sesión y autorización por rol.
+RNF-05
+Privacidad
+Recabar solo datos necesarios, restringir acceso y definir conservación/eliminación.
+RNF-06
+Integridad
+Restricciones de unicidad, claves foráneas y transacciones para operaciones críticas.
+RNF-07
+Disponibilidad
+La aplicación deberá comunicar claramente cuándo depende del servidor.
+RNF-08
+Compatibilidad
+Funcionar en navegadores modernos compatibles con PWA.
+RNF-09
+Instalabilidad
+Manifest válido, iconos, nombre, tema y modo de visualización.
+RNF-10
+Offline
+Caché de recursos y consulta local de datos previamente autorizados.
+RNF-11
+Mantenibilidad
+Separación por capas, código documentado y control de versiones.
+RNF-12
+Accesibilidad
+Contraste suficiente, etiquetas, foco visible y navegación por teclado.
+11. Reglas de negocio
+ ID
+Regla
+RN-01
+Una inscripción activa por persona y evento, salvo excepción autorizada y documentada.
+RN-02
+Los campos definidos como obligatorios deben estar completos antes de enviar la solicitud.
+RN-03
+La edad se calcula con la fecha de nacimiento y la fecha de referencia configurada.
+RN-04
+Los rangos de edad y elegibilidad se configuran con base en el reglamento autorizado.
+RN-05
+Una categoría no acepta nuevas confirmaciones cuando alcanza el cupo, salvo ampliación autorizada.
+RN-06
+Solo roles autorizados pueden modificar categorías, cupos y rangos de dorsales.
+RN-07
+Un dorsal asignado debe ser único dentro del evento.
+RN-08
+El dorsal debe pertenecer al rango activo de la categoría correspondiente.
+RN-09
+La asignación definitiva requiere conexión con el servidor y transacción atómica.
+RN-10
+Un cambio de categoría debe revisar cupo y dorsal; no debe conservar automáticamente una asignación
+incompatible.
+RN-11
+La cancelación no libera ni reutiliza automáticamente un dorsal sin política y autorización.
+RN-12
+El comprobante debe distinguir solicitud recibida, inscripción confirmada y pago validado.
+RN-13
+La entrega de kit/dorsal solo puede registrarse para participantes elegibles conforme al procedimiento del
+comité.
+RN-14
+Toda modificación sensible debe registrar usuario, fecha, valor anterior y nuevo valor.
+RN-15
+Los reportes deben indicar fecha y hora de generación y filtros aplicados.
+12. Diseño de la asignación de dorsales
+La asignación debe ser configurable y segura. El administrador define por categoría una letra o prefijo y un
+intervalo numérico. Ejemplo meramente ilustrativo: Intermedio varonil, prefijo B, rango 001–080. El formato final
+podría ser B-024. Los rangos y prefijos definitivos no están establecidos en los carteles y deberán ser aprobados
+por el comité.
+Algoritmo lógico propuesto
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 8
+1
+Recibir la solicitud de asignación para una inscripción elegible y confirmada.
+2
+Iniciar una transacción en la base de datos.
+3
+Bloquear o reservar de forma segura el siguiente número disponible del rango correspondiente.
+4
+Comprobar que la combinación evento + prefijo + número no exista.
+5
+Insertar la asignación y vincularla con la inscripción.
+6
+Confirmar la transacción; si ocurre un error, revertirla y reportar el motivo.
+7
+Registrar en auditoría quién o qué proceso realizó la asignación.
+La unicidad no debe depender únicamente de una validación en pantalla. La base de datos deberá
+tener una restricción UNIQUE sobre la combinación que identifica el dorsal dentro del evento. Esto
+protege al sistema cuando dos operadores trabajan simultáneamente.
+Ejemplo de configuración demostrativa
+ Categoría
+Prefijo de ejemplo
+Rango de ejemplo
+Cupo de ejemplo
+Élite varonil
+A
+A-001 a A-050
+50
+Intermedio varonil
+B
+B-001 a B-080
+80
+Principiante varonil
+C
+C-001 a C-100
+100
+Veteranos varonil 60+
+D
+D-001 a D-040
+40
+Intermedio femenil
+E
+E-001 a E-060
+60
+Principiante femenil
+F
+F-001 a F-060
+60
+Los cupos y rangos de esta tabla son datos de demostración para pruebas, no cifras oficiales del evento. En el sistema real deben
+configurarse y aprobarse por el administrador.
+13. Estados del ciclo de inscripción
+ Estado
+Significado
+Acción siguiente posible
+Borrador
+Captura iniciada, aún no enviada.
+Completar y enviar.
+Solicitud recibida
+Datos recibidos; aún en revisión.
+Validar datos y duplicidad.
+En revisión
+Personal revisa categoría, requisitos o pago.
+Confirmar, observar o rechazar.
+Pendiente de pago
+Inscripción aceptada provisionalmente, pago no
+validado.
+Registrar pago.
+Pago validado
+Pago revisado por personal autorizado.
+Confirmar inscripción.
+Confirmada
+Inscripción autorizada.
+Asignar dorsal si no existe.
+Dorsal asignado
+Identificador definitivo asignado.
+Preparar comprobante y kit.
+Kit/dorsal entregado
+Entrega registrada.
+Consulta; corrección autorizada.
+Cancelada
+Inscripción cancelada.
+Aplicar política de liberación de cupo/dorsal.
+Rechazada
+Solicitud no aceptada.
+Consultar motivo o cerrar caso.
+Los estados pueden simplificarse en el prototipo, pero deben evitarse etiquetas ambiguas. Por ejemplo, 'solicitud
+recibida' no significa que el pago esté validado ni que el dorsal ya esté asignado.
+14. Arquitectura propuesta
+Se recomienda una arquitectura cliente-servidor por capas, con una PWA como interfaz, una API para
+comunicación, un backend que implemente las reglas de negocio y una base de datos relacional.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 9
+Capa / componente
+Responsabilidad
+PWA / frontend
+Formularios, paneles, validaciones de interfaz, navegación responsive y vistas offline.
+Web App Manifest
+Nombre, iconos, colores y configuración de instalación.
+Service Worker
+Caché de recursos, estrategias de red/caché y detección de conectividad.
+API REST
+Endpoints autenticados para participantes, categorías, dorsales, pagos, reportes y entrega.
+Backend
+Autorización, validaciones, reglas de negocio, transacciones y auditoría.
+Base de datos
+Persistencia relacional y restricciones de integridad.
+Almacenamiento local
+Caché de recursos y subconjunto autorizado de datos para consulta offline.
+Módulo gráfico
+Plantilla de imagen personalizada y generación/descarga de arte promocional.
+Tecnologías sugeridas
+ Área
+Alternativas
+Frontend
+HTML5, CSS3, JavaScript; React, Vue o Angular.
+Backend
+Node.js, PHP o Java.
+Base de datos
+MySQL o PostgreSQL.
+API
+REST con JSON y validación del lado servidor.
+PWA
+Service Worker, Web App Manifest, Cache Storage e IndexedDB.
+Exportación
+Librerías compatibles para PDF y XLSX/CSV.
+Control de versiones
+Git y repositorio colaborativo.
+La selección tecnológica debe justificarse por el equipo. No se exige utilizar todas las alternativas.
+15. Diseño de datos: entidades mínimas
+ Entidad
+Atributos sugeridos
+Evento
+id_evento, nombre, fecha, distancia, sede, horarios, cuota, estado.
+Usuario
+id_usuario, nombre, correo, hash_contrasena, rol, estado.
+Participante
+id_participante, nombre, fecha_nacimiento, modalidad, teléfono, correo, club,
+contacto_emergencia.
+Categoría
+id_categoria, id_evento, nombre, modalidad, edad_min, edad_max, cupo, estado.
+ReglaCategoria
+id_regla, id_categoria, fecha_referencia, condiciones y versión de regla.
+ConfiguracionDorsal
+id_config, id_categoria, prefijo, numero_inicial, numero_final, estado.
+Inscripcion
+id_inscripcion, id_evento, id_participante, id_categoria, folio, fecha, estado.
+Dorsal
+id_dorsal, id_inscripcion, prefijo, numero, fecha_asignacion, estado.
+Pago
+id_pago, id_inscripcion, importe, referencia, estado, validado_por, fecha.
+Comprobante
+id_comprobante, id_inscripcion, folio, fecha_generacion, versión.
+Entrega
+id_entrega, id_inscripcion, kit_entregado, dorsal_entregado, fecha, usuario.
+Historial
+id_historial, usuario, entidad, id_registro, acción, valores_antes, valores_despues, fecha.
+Equipo
+id_equipo, nombre, datos de contacto opcionales.
+Consentimiento
+id_consentimiento, participante, aviso_version, fecha, evidencia.
+Relaciones principales
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 10
+●
+ Un evento contiene muchas categorías y muchas inscripciones.
+●
+ Una persona puede participar en eventos distintos, pero el control de duplicidad se evalúa por evento.
+●
+ Una categoría pertenece a un evento y tiene reglas y configuración de dorsales.
+●
+ Una inscripción pertenece a un evento, un participante y una categoría.
+●
+ Una inscripción confirmada puede tener un dorsal asignado, sujeto a las reglas del comité.
+●
+ Una inscripción puede tener registros de pago, comprobantes, entregas e historial.
+●
+ Un usuario administrativo puede ejecutar múltiples operaciones auditables.
+16. PWA y funcionamiento sin conexión
+La PWA debe demostrar instalación y comportamiento controlado ante conectividad limitada. La estrategia no
+consiste en copiar toda la base de datos al dispositivo: únicamente se almacenará lo necesario y autorizado para
+la tarea offline.
+Requisitos técnicos
+●
+ Servir la aplicación mediante HTTPS en el entorno de despliegue.
+●
+ Crear un Web App Manifest con nombre, nombre corto, iconos, colores y modo de visualización.
+●
+ Registrar un Service Worker para cachear recursos estáticos y la pantalla de contingencia.
+●
+ Usar IndexedDB para conservar localmente listas autorizadas y datos mínimos de consulta.
+●
+ Mostrar una señal visible de conexión, última sincronización y estado de los datos.
+●
+ Evitar guardar en caché respuestas sensibles o administrativas sin una política explícita.
+●
+ Encolar operaciones no críticas como pendientes y sincronizarlas cuando vuelva la conexión.
+●
+ Revalidar en servidor todas las operaciones que cambien cupos, pagos, estados o dorsales.
+Matriz de operación offline
+ Funcionalidad
+Offline
+Condición
+Abrir interfaz instalada
+Sí
+Recursos estáticos en caché.
+Consultar convocatoria
+Sí
+Contenido previamente almacenado.
+Consultar lista de
+participantes
+Limitado
+Solo subconjunto autorizado y sincronizado.
+Consultar dorsal propio
+Limitado
+Datos sincronizados y acceso protegido.
+Registrar inscripción nueva
+Pendiente /
+según diseño
+No confirmar hasta validación del servidor.
+Asignar dorsal definitivo
+No
+Requiere transacción en servidor.
+Validar pago
+No
+Requiere control administrativo central.
+Cambiar cupos o categorías
+No
+Requiere permisos y servidor.
+Sincronizar datos
+Al recuperar
+conexión
+Resolver conflictos y mostrar resultado.
+17. Seguridad, privacidad y protección de datos
+●
+ Aplicar autenticación para todo acceso administrativo.
+●
+ Almacenar contraseñas mediante funciones de hash apropiadas; nunca en texto plano.
+●
+ Usar HTTPS y proteger sesiones y tokens.
+●
+ Aplicar autorización por rol en backend, no solo ocultando botones en la interfaz.
+●
+ Validar y normalizar entradas para reducir errores e inyección.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 11
+●
+ Registrar operaciones administrativas sensibles en una bitácora.
+●
+ Limitar la exposición de teléfono, correo y contacto de emergencia.
+●
+ Evitar almacenar datos personales innecesarios en caché offline.
+●
+ Definir aviso de privacidad, finalidad, periodo de conservación y procedimiento de atención de solicitudes.
+●
+ Crear datos ficticios para pruebas y demostraciones.
+El proyecto es académico. Antes de usarlo con participantes reales, la organización deberá revisar el
+tratamiento de datos personales y obtener las autorizaciones que correspondan.
+18. Comprobante e imagen promocional personalizada
+18.1 Comprobante de inscripción
+El comprobante deberá contener al menos: identidad gráfica del evento, nombre del participante, folio, categoría,
+estado de inscripción, estado de pago si aplica, dorsal si ya fue asignado, fecha de generación y una nota que
+indique que el comprobante no sustituye los requisitos oficiales del evento.
+18.2 Imagen promocional del ciclista
+ Ejemplo visual generado para este caso. El nombre Carlos Mendoza y el dorsal B-024 son ficticios.
+La aplicación deberá permitir generar una pieza vertical para redes sociales a partir de una plantilla. Los campos
+dinámicos serán:
+●
+ Fotografía del participante, cargada con autorización.
+●
+ Nombre o nombre deportivo.
+●
+ Categoría y modalidad.
+●
+ Dorsal definitivo.
+●
+ Logotipo o emblema autorizado del evento.
+●
+ Fecha, distancia y sede.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 12
+●
+ Colores y elementos visuales de la identidad gráfica.
+La imagen no deberá generarse como confirmación de participación si la inscripción aún no está confirmada o si
+el dorsal no ha sido asignado. El prototipo puede utilizar una imagen de demostración ficticia y una plantilla con
+datos de prueba.
+La plantilla de referencia utiliza una composición vertical, estética deportiva de alto contraste, predominio de
+rojo, negro y dorado, un ciclista ficticio y elementos visuales inspirados en los materiales proporcionados. La
+generación automática con fotografía real puede implementarse como integración o simularse en el prototipo.
+19. Panel administrativo y reportes
+El panel administrativo deberá presentar indicadores útiles para la toma de decisiones. Se recomienda incluir:
+●
+ Total de solicitudes recibidas.
+●
+ Inscripciones confirmadas.
+●
+ Inscripciones pendientes de revisión.
+●
+ Pagos pendientes y validados.
+●
+ Cupo ocupado y disponible por categoría.
+●
+ Dorsales asignados y disponibles por rango.
+●
+ Participantes por modalidad y categoría.
+●
+ Participantes por club/equipo.
+●
+ Kits y dorsales entregados y pendientes.
+●
+ Registros duplicados potenciales para revisión.
+Reportes mínimos
+ Reporte
+Filtros / agrupación
+Salida
+Lista general
+Estado, categoría, dorsal, club
+PDF / XLSX
+Lista de entrega de kits
+Categoría, dorsal, estado de entrega
+PDF / XLSX
+Participantes por categoría
+Categoría, modalidad, estado
+PDF / XLSX
+Resumen de pagos
+Estado, fecha, referencia
+PDF / XLSX
+Disponibilidad de dorsales
+Prefijo, rango, asignados, libres
+PDF / XLSX
+Resumen de equipos
+Equipo y número de participantes
+PDF / XLSX
+Bitácora administrativa
+Usuario, acción, periodo
+PDF / XLSX
+20. Casos de uso principales
+ Caso de uso
+Actor principal
+Resultado
+CU-01 Consultar convocatoria
+Participante
+Visualiza datos del evento.
+CU-02 Registrar inscripción
+Participante
+Se genera folio y estado inicial.
+CU-03 Revisar solicitud
+Operador
+Solicitud validada, observada o rechazada.
+CU-04 Configurar categoría
+Administrador
+Categoría y reglas guardadas.
+CU-05 Configurar dorsales
+Administrador
+Rango autorizado y validado.
+CU-06 Asignar dorsal
+Sistema / operador autorizado
+Dorsal único vinculado a inscripción.
+CU-07 Registrar pago
+Responsable de pagos
+Estado de pago actualizado.
+CU-08 Generar comprobante
+Sistema / participante
+Documento con estado correcto.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 13
+Caso de uso
+Actor principal
+Resultado
+CU-09 Registrar entrega
+Operador de kits
+Entrega trazable.
+CU-10 Generar reporte
+Comité / administrador
+Reporte filtrado y exportable.
+CU-11 Consultar offline
+Usuario autorizado
+Información sincronizada visible.
+CU-12 Generar imagen
+Participante / operador
+Pieza promocional con datos validados.
+21. Escenarios de prueba
+ ID
+Prueba
+Entrada / condición
+Resultado esperado
+CP-01
+Registro correcto
+Datos completos y válidos
+Se genera folio y estado inicial.
+CP-02
+Campo obligatorio
+vacío
+Omitir correo o fecha, según
+obligatoriedad
+Se impide enviar y se informa el campo.
+CP-03
+Posible duplicado
+Registrar misma persona en el mismo
+evento
+Se alerta y se solicita revisión o se bloquea
+según política.
+CP-04
+Categoría
+incompatible
+Edad fuera del rango configurado
+Se informa la incompatibilidad; no se confirma
+categoría incorrecta.
+CP-05
+Cupo agotado
+Intentar confirmar al superar cupo
+Se bloquea confirmación o se aplica lista de
+espera configurada.
+CP-06
+Rango inválido
+Número inicial mayor al final
+No se permite guardar.
+CP-07
+Rangos conflictivos
+Configurar rangos superpuestos
+El sistema detecta el conflicto.
+CP-08
+Dorsal repetido
+Intentar insertar dorsal existente
+La restricción impide duplicidad.
+CP-09
+Asignación
+simultánea
+Dos operadores solicitan el último
+dorsal
+Solo una transacción obtiene el dorsal.
+CP-10
+Cambio de categoría
+Mover participante a otra categoría
+Se valida cupo y se revisa dorsal anterior.
+CP-11
+Pago pendiente
+Generar comprobante sin pago
+validado
+El comprobante muestra estado pendiente, no
+pagado.
+CP-12
+Entrega duplicada
+Registrar dos veces la entrega
+Se bloquea o requiere corrección autorizada.
+CP-13
+Sin conexión
+Abrir PWA sin red
+Se muestra interfaz y datos offline permitidos.
+CP-14
+Sincronización
+Recuperar conexión
+Se sincronizan pendientes y se informa el
+resultado.
+CP-15
+Acceso no autorizado
+Operador intenta cambiar rangos
+El servidor rechaza la operación.
+CP-16
+Exportación
+Generar lista por categoría
+Archivo coincide con filtros y permisos.
+CP-17
+Imagen promocional
+Generar imagen con dorsal no
+asignado
+El sistema impide presentarlo como definitivo.
+CP-18
+Auditoría
+Modificar categoría de inscripción
+Se conserva usuario, fecha y valores
+anteriores/nuevos.
+22. Entregables académicos
+ Etapa
+Entregables
+1. Análisis
+Planteamiento del problema, objetivos, actores, alcance, requerimientos y reglas de negocio.
+2. Diseño
+Casos de uso, diagramas de actividades, arquitectura, prototipos de interfaz y modelo
+entidad-relación.
+3. Base de datos
+Modelo lógico, diccionario de datos, scripts de creación y datos de prueba.
+4. Desarrollo
+Código fuente, frontend, backend/API, módulos, PWA y repositorio Git.
+5. Pruebas
+Plan de pruebas, casos ejecutados, evidencias, incidencias y correcciones.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 14
+Etapa
+Entregables
+6. Documentación
+Manual de usuario, manual técnico, instalación y configuración.
+7. Presentación
+Prototipo desplegado o ejecutable, demostración, presentación y defensa de decisiones.
+23. Plan de trabajo sugerido
+Plan orientativo de ocho semanas; el docente puede ajustarlo a la duración del curso.
+Semana
+Actividad
+Evidencia
+1
+Análisis del caso y definición de reglas pendientes
+Documento de requerimientos y preguntas al
+comité simulado.
+2
+Casos de uso, diagramas y prototipos
+Diseño funcional y visual.
+3
+Modelo de datos y API
+DER, diccionario y endpoints iniciales.
+4
+Registro, validaciones y categorías
+Módulos funcionales con pruebas.
+5
+Cupos, pagos y motor de dorsales
+Asignación segura y control administrativo.
+6
+Comprobantes, entrega y reportes
+Exportaciones y panel.
+7
+PWA, caché y pruebas offline
+Instalación y demostración sin conexión.
+8
+Pruebas integrales y presentación
+Producto, manuales y defensa.
+24. Criterios de evaluación
+ Criterio
+Ponderación
+Análisis del problema y requerimientos
+10 puntos
+Diseño de arquitectura, diagramas y experiencia de usuario
+12 puntos
+Modelo de datos e integridad
+10 puntos
+Registro, validaciones y detección de duplicidad
+10 puntos
+Categorías y control de cupos
+10 puntos
+Configuración y asignación segura de dorsales
+15 puntos
+Panel administrativo, pagos y entrega de kits
+10 puntos
+Reportes, comprobantes e imagen promocional
+8 puntos
+PWA, instalación y consulta offline
+8 puntos
+Pruebas, documentación y presentación
+7 puntos
+TOTAL
+100 puntos
+La asignación de dorsales, el control de duplicidad y la integridad de los registros reciben mayor peso porque
+representan el núcleo de la problemática.
+25. Criterios de aceptación del prototipo
+●
+ Se puede consultar la convocatoria desde un dispositivo móvil.
+●
+ Se puede registrar un participante con los campos definidos.
+●
+ El sistema valida campos obligatorios y detecta posibles duplicidades.
+●
+ El administrador configura categorías, cupos y reglas sin modificar el código.
+●
+ El administrador configura prefijos y rangos de dorsales.
+●
+ El sistema asigna dorsales sin duplicidad, incluso ante solicitudes simultáneas de prueba.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 15
+●
+ Los estados de inscripción y pago se distinguen correctamente.
+●
+ Se genera un comprobante coherente con el estado real.
+●
+ Se puede consultar y registrar la entrega de kit/dorsal.
+●
+ Se generan listas y reportes exportables.
+●
+ La aplicación se instala como PWA en un navegador compatible.
+●
+ Se consulta offline información previamente sincronizada y autorizada.
+●
+ La sincronización informa conflictos y no confirma operaciones rechazadas.
+●
+ Se genera una imagen promocional de demostración con datos ficticios o fotografía autorizada.
+●
+ Las acciones administrativas relevantes quedan registradas en una bitácora.
+26. Reto integrador: la competencia está por
+comenzar
+A pocos días del evento, el comité detecta inconsistencias: participantes repetidos, categorías que deben
+revisarse, un rango de dorsales casi agotado, pagos aún sin validar y listas de entrega de kits que no están
+actualizadas. Además, el punto de operación puede presentar conectividad intermitente.
+Misión del equipo
+Diseñar, desarrollar y demostrar CICLOREGISTRO PWA para resolver estas situaciones. El comité simulado
+realizará una evaluación práctica: registrará participantes de prueba, intentará generar duplicidades, agotará un
+cupo, configurará rangos, solicitará asignaciones simultáneas, registrará pagos y entregas, consultará
+información sin conexión y generará listas y piezas promocionales.
+La demostración deberá explicar no solo qué hace la aplicación, sino por qué las decisiones de diseño
+garantizan consistencia, seguridad y facilidad de operación.
+27. Preguntas de análisis para los estudiantes
+1
+¿Qué información debe solicitarse antes de aceptar una inscripción y por qué?
+2
+¿Cómo se debe detectar una inscripción duplicada si el participante escribe su nombre de forma distinta?
+3
+¿Qué fecha debe utilizarse para calcular la edad y quién debe autorizarla?
+4
+¿Cómo se modelan categorías y reglas para que puedan cambiar entre ediciones?
+5
+¿Qué ocurre si el cupo se agota mientras dos usuarios confirman inscripciones?
+6
+¿Cómo se evita que dos operadores asignen el mismo dorsal?
+7
+¿Qué política debe aplicarse cuando una inscripción se cancela después de recibir dorsal?
+8
+¿Qué información puede consultarse sin conexión sin exponer datos personales?
+9
+¿Cómo se resuelven conflictos cuando una operación offline llega al servidor?
+10
+¿Qué datos debe contener un comprobante para no inducir a error?
+11
+¿Qué controles se necesitan para registrar pagos manualmente?
+12
+¿Cómo se asegura que una imagen promocional no muestre un dorsal provisional como definitivo?
+28. Glosario
+ Término
+Definición
+PWA
+Aplicación web que utiliza capacidades del navegador para ofrecer instalación y experiencias
+similares a una aplicación.
+Dorsal
+Identificador numérico o alfanumérico asignado al participante.
+Prefijo
+Letra o conjunto de caracteres que identifica un grupo o categoría.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 16
+Término
+Definición
+Service Worker
+Script del navegador que permite controlar caché y ciertas operaciones de red.
+Web App Manifest
+Archivo que describe cómo se presenta e instala la PWA.
+IndexedDB
+Almacenamiento local estructurado del navegador.
+API REST
+Interfaz para intercambiar datos entre frontend y backend mediante HTTP.
+Transacción
+Conjunto de operaciones que se ejecutan de forma atómica para preservar integridad.
+Auditoría
+Registro de quién realizó una acción, cuándo y qué cambió.
+29. Cierre del caso
+CICLOREGISTRO PWA representa un proyecto integrador de nivel avanzado porque combina análisis de
+requerimientos, modelado de procesos, programación, bases de datos, seguridad, diseño responsive,
+arquitectura cliente-servidor y capacidades PWA. Su valor académico radica en que las reglas de negocio tienen
+consecuencias reales: una categoría incorrecta, un cupo excedido o un dorsal duplicado pueden afectar la
+operación del evento.
+El prototipo deberá demostrar una solución coherente, configurable y verificable. Las decisiones que dependan
+del reglamento oficial deberán permanecer parametrizadas hasta que el comité las confirme.
+ Del registro a la línea de salida: una sola plataforma para organizar mejor la
+ experiencia del ciclista.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 17
+Anexo A. Referencias visuales proporcionadas
+Las siguientes imágenes fueron compartidas como base para adaptar el caso. Se incorporan como referencias
+visuales, no como sustituto de una convocatoria o reglamento oficial completo.
+ Referencia visual 1. Material proporcionado por el solicitante.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 18
+ Referencia visual 2. Material proporcionado por el solicitante.
+ Referencia visual 3. Material proporcionado por el solicitante.
+
+CICLOREGISTRO PWA
+Caso de estudio | 2.º Reto Bike Izúcar 2026
+Documento académico de referencia · Datos sujetos a validación del organizador
+Página 19
+Anexo B. Plantilla promocional demostrativa
+ Imagen generada para demostrar la funcionalidad de promoción personalizada. Participante, categoría y dorsal son ficticios.
